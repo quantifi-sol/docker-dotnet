@@ -1,6 +1,6 @@
 # platform-docker-dotnet
 
-Our own builds of the .NET 8 and .NET 10 container images, made from Microsoft's
+Our own builds of the .NET 10 container images, made from Microsoft's
 [`dotnet/dotnet-docker`](https://github.com/dotnet/dotnet-docker) Dockerfiles, so we can
 ship OS security fixes **as soon as Ubuntu publishes them** instead of waiting for
 Microsoft to rebuild `mcr.microsoft.com/dotnet/*`.
@@ -12,8 +12,8 @@ and our (rare, short-lived) patches. The workflow checks out upstream at build t
 
 | Version | Variant | Images | Notes |
 |---|---|---|---|
-| 8.0, 10.0 | `noble` | runtime-deps, runtime, aspnet, sdk | Ubuntu 24.04, with `apt-upgrade` overlay |
-| 8.0, 10.0 | `noble-chiseled-extra` | runtime-deps, runtime, aspnet | Distroless (no shell/apt), what toolkit-app-mcp runs on |
+| 10.0 | `noble` | runtime-deps, runtime, aspnet, sdk | Ubuntu 24.04, with `apt-upgrade` overlay |
+| 10.0 | `noble-chiseled-extra` | runtime-deps, runtime, aspnet | Distroless (no shell/apt), what toolkit-app-mcp runs on |
 
 Each one is built for `linux/amd64` and `linux/arm64` (Apple Silicon Macs pull the arm64
 image automatically). Edit [`images.json`](images.json) to add or remove variants. Any
@@ -27,20 +27,20 @@ To publish somewhere else, set the `IMAGE_PREFIX` repo variable (e.g. `ghcr.io/<
 
 | Tag | Example | Moves? |
 |---|---|---|
-| `<major>-<variant>` | `dotnet-aspnet:8.0-noble-chiseled-extra` | every build |
-| `<full>-<variant>` | `dotnet-aspnet:8.0.31-noble-chiseled-extra` | rebuilds within a .NET patch |
-| `<major>-<variant>-<date>-<run>` | `dotnet-aspnet:8.0-noble-chiseled-extra-20261004-57` | never |
+| `<major>-<variant>` | `dotnet-aspnet:10.0-noble-chiseled-extra` | every build |
+| `<full>-<variant>` | `dotnet-aspnet:10.0.1-noble-chiseled-extra` | rebuilds within a .NET patch |
+| `<major>-<variant>-<date>-<run>` | `dotnet-aspnet:10.0-noble-chiseled-extra-20261004-57` | never |
 | `…-<arch>` | `…-20261004-57-amd64` | internal per-architecture inputs to the tags above; don't use |
 
 Switching an app is a one-line change:
 
 ```dockerfile
-# FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble-chiseled-extra
-FROM quantifisol/dotnet-aspnet:8.0-noble-chiseled-extra
+# FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra
+FROM quantifisol/dotnet-aspnet:10.0-noble-chiseled-extra
 ```
 
 For production, pin the digest and let Renovate/Dependabot bump it when the tag moves:
-`FROM quantifisol/dotnet-aspnet:8.0-noble-chiseled-extra@sha256:…` (use the multi-arch
+`FROM quantifisol/dotnet-aspnet:10.0-noble-chiseled-extra@sha256:…` (use the multi-arch
 digest: `docker buildx imagetools inspect <image:tag> --format '{{.Manifest.Digest}}'`).
 `make latest` shows which build a tag currently points at.
 
@@ -89,7 +89,7 @@ upstream.env ──► fetch-upstream.sh ──► patches/*.patch ──► bui
 | Weekly (Mon 05:00 UTC) | everything | yes |
 | Push to `main` touching build inputs | everything | yes |
 | Pull request | everything | no |
-| **Run workflow** (manual) | everything, or `only: 8.0` / `8.0/noble-chiseled-extra` | yes on `main` |
+| **Run workflow** (manual) | everything, or `only: 10.0` / `10.0/noble-chiseled-extra` | yes on `main` |
 | `bump-upstream.yml` (Mon 04:00 UTC) | opens/refreshes a PR bumping `UPSTREAM_SHA` and starts a build on it | no |
 | `scan-published.yml` (daily 06:00 UTC) | nothing: scans the published tags, fails on fixable CRITICALs | no |
 
@@ -107,7 +107,7 @@ A CVE usually shows up as a failed *Scan published .NET images* run or a failed 
      one blocks our builds meanwhile, so add an expiring `.trivyignore` entry if a
      rebuild is needed before then.
 2. **Rebuild:** Actions → *Build .NET images* → *Run workflow* on `main`, with
-   `reason: CVE-…` and optionally `only: 8.0/noble-chiseled-extra`. The scan output in
+   `reason: CVE-…` and optionally `only: 10.0/noble-chiseled-extra`. The scan output in
    the run confirms the package version changed.
 3. **Roll out:** rebuild the app images (they use the floating tag), or bump the pinned
    dated tag.
@@ -123,8 +123,8 @@ Needs Docker (with buildx), `jq`, and `trivy`. On a Mac this builds arm64 native
 ```bash
 make                                         # list targets
 make plan                                    # dry-run every chain (no docker needed)
-make build                                   # 8.0 noble-chiseled-extra: build, smoke-test, scan
-make build VERSION=10.0 VARIANT=noble SCAN=0 # another chain, skip Trivy
+make build                                   # 10.0 noble-chiseled-extra: build, smoke-test, scan
+make build VARIANT=noble SCAN=0              # another chain, skip Trivy
 make info IMAGE=aspnet                       # dotnet --info in the built image
 make check                                   # expiry + script lint (run before pushing)
 ```
@@ -136,5 +136,5 @@ The Makefile is a thin wrapper; CI calls the `scripts/` directly.
 
 - If upstream renames a variant (e.g. `noble` → `resolute`), the build fails loudly with
   "missing Dockerfile -- did upstream rename the variant?". Update `images.json`.
-- The full matrix is 8 chains (28 image builds) running in parallel. A CVE rebuild of one
+- The full matrix is 4 chains (14 image builds) running in parallel. A CVE rebuild of one
   variant (`only:`) is just 2 chains.

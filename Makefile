@@ -1,11 +1,11 @@
 # Local entry points for the scripts in scripts/ (CI calls the scripts directly).
 # Works with the GNU make 3.81 that ships with macOS.
 #
-#   make build                                   # 8.0 noble-chiseled-extra for this machine's arch
-#   make build VERSION=10.0 VARIANT=noble        # another chain
+#   make build                                   # 10.0 noble-chiseled-extra for this machine's arch
+#   make build VARIANT=noble                     # another chain
 #   make build-all SCAN=0                        # every chain in images.json, no Trivy
 
-VERSION ?= 8.0
+VERSION ?= 10.0
 VARIANT ?= noble-chiseled-extra
 ARCH    ?= $(shell uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/')
 IMAGE   ?= aspnet

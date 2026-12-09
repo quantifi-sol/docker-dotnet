@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build one image chain (e.g. 8.0 / noble-chiseled-extra: runtime-deps -> runtime ->
+# Build one image chain (e.g. 10.0 / noble-chiseled-extra: runtime-deps -> runtime ->
 # aspnet) for one architecture from the upstream dotnet/dotnet-docker Dockerfiles,
 # apply overlays, smoke-test, scan, and optionally push.
 #
 # Nothing is pushed unless EVERY image in the chain passes the scan gate.
 #
 # Usage:
-#   scripts/build-chain.sh --version 8.0 --variant noble-chiseled-extra \
+#   scripts/build-chain.sh --version 10.0 --variant noble-chiseled-extra \
 #       [--arch amd64|arm64] [--upstream ./upstream] [--no-scan] \
 #       [--push-prefix docker.io/quantifisol/dotnet- --stamp 20261004-12] [--dry-run]
 #

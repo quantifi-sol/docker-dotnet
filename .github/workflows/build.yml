@@ -36,7 +36,7 @@ on:
         description: 'Why (e.g. "CVE-2026-84782: libssl3t64 fix in noble-security")'
         required: false
       only:
-        description: 'Limit to "8.0" or "8.0/noble-chiseled-extra" (empty = everything)'
+        description: 'Limit to "10.0" or "10.0/noble-chiseled-extra" (empty = everything)'
         required: false
       publish:
         description: 'Push images (main only)'
