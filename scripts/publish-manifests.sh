@@ -2,9 +2,9 @@
 # Combine the per-architecture images pushed by build-chain.sh into multi-arch tags.
 #
 # For every image in every build record it publishes:
-#   <prefix><image>:<major>-<variant>              e.g. dotnet-aspnet:8.0-noble-chiseled-extra
-#   <prefix><image>:<full>-<variant>               e.g. dotnet-aspnet:8.0.31-noble-chiseled-extra
-#   <prefix><image>:<major>-<variant>-<stamp>      e.g. dotnet-aspnet:8.0-noble-chiseled-extra-20261004-57 (immutable)
+#   <prefix><image>:<major>-<variant>              e.g. dotnet-aspnet:10.0-noble-chiseled-extra
+#   <prefix><image>:<full>-<variant>               e.g. dotnet-aspnet:10.0.1-noble-chiseled-extra
+#   <prefix><image>:<major>-<variant>-<stamp>      e.g. dotnet-aspnet:10.0-noble-chiseled-extra-20261004-57 (immutable)
 #
 # Usage: scripts/publish-manifests.sh --records <dir containing */build.json> --push-prefix docker.io/quantifisol/dotnet-
 # (same prefix as build-chain.sh; it is prepended verbatim to the image name)

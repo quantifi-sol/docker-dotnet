@@ -17,7 +17,7 @@ Every patch starts with a header above the diff:
 Reason: CVE-2026-NNNNN -- <what this changes and why we can't wait for Microsoft>
 Expires: 2026-11-30
 
-diff --git a/src/runtime-deps/8.0/noble-chiseled-extra/amd64/Dockerfile b/src/...
+diff --git a/src/runtime-deps/10.0/noble-chiseled-extra/amd64/Dockerfile b/src/...
 ```
 
 - `Expires:` is required (`YYYY-MM-DD`, or `never` for permanent policy). CI fails
@@ -35,5 +35,5 @@ cd upstream
 # edit src/<image>/<version>/<variant>/<arch>/Dockerfile ...
 { printf 'Reason: ...\nExpires: YYYY-MM-DD\n\n'; git diff; } > ../patches/010-cve-2026-nnnnn.patch
 cd .. && scripts/fetch-upstream.sh   # confirm it applies cleanly
-scripts/build-chain.sh --version 8.0 --variant noble-chiseled-extra   # build + scan locally
+scripts/build-chain.sh --version 10.0 --variant noble-chiseled-extra   # build + scan locally
 ```

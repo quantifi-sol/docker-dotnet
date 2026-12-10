@@ -2,7 +2,7 @@
 # Show which build a published tag points at, per architecture, from the image labels
 # set by build-chain.sh.
 #
-# Usage: scripts/show-build.sh docker.io/quantifisol/dotnet-aspnet:8.0-noble-chiseled-extra
+# Usage: scripts/show-build.sh docker.io/quantifisol/dotnet-aspnet:10.0-noble-chiseled-extra
 set -euo pipefail
 ref="${1:?usage: $0 <image:tag>}"
 
